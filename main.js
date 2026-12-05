@@ -675,7 +675,7 @@ window.GhafricOffer = (function () {
       "\n\n" + tr("Products:") + " " + moneyText(products) + "\n" +
       tr("Delivery:") + " " + (fee ? moneyText(fee) : tr("Free")) + "\n" +
       tr("Pay on Ziina:") + " " + moneyText(total) + "\n" +
-      "https://pay.ziina.com/TheGhanaShop?source=app&amount=" + total + "\n" +
+      "https://pay.ziina.com/ghafricbazaar?source=app&amount=" + total + "\n" +
       tr("Pay at the door:") + " " + moneyText(door) + "\n" +
       tr("Cash on delivery adds 10 AED.") + "\n" +
       tr("Delivery takes 1 to 3 business days.") + "\n\n" +
