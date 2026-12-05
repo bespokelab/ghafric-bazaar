@@ -367,7 +367,15 @@ window.GhafricOffer = (function () {
   var statusEl = document.getElementById("checkout-status");
   var live = document.getElementById("cart-live");
 
+  var restockingSoon = {
+    "Elizabeth Alata Samad Soap": true,
+    "Afrikan Herbal Soap": true,
+    "Elizabeth Face and Body Scrub": true,
+    "Elizabeth Scrub": true
+  };
+
   var cart = [];
+  var heldBack = [];
 
   try {
     var saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
@@ -377,11 +385,21 @@ window.GhafricOffer = (function () {
         var name = item.name.replace(/\s+/g, " ").trim();
         var qty = Math.floor(Number(item.qty));
         if (!name || qty < 1) return;
+        if (restockingSoon[name]) {
+          heldBack.push(name);
+          return;
+        }
         cart.push({ name: name, qty: Math.min(maxQty, qty) });
       });
     }
   } catch (error) {
     cart = [];
+  }
+
+  if (heldBack.length && live) {
+    live.textContent = heldBack.map(function (name) {
+      return fill("{name} is restocking soon.", { name: tr(name) });
+    }).join(" ");
   }
 
   function pieces() {
@@ -585,6 +603,10 @@ window.GhafricOffer = (function () {
       var heading = card ? card.querySelector("h3") : null;
       var name = heading ? (heading.dataset.en || heading.textContent.replace(/\s+/g, " ").trim()) : "";
       if (!name) return;
+      if (restockingSoon[name]) {
+        if (live) live.textContent = fill("{name} is restocking soon.", { name: tr(name) });
+        return;
+      }
 
       var existing = findItem(name);
       if (existing) {
