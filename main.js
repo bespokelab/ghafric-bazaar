@@ -2,9 +2,9 @@ window.GhafricOffer = (function () {
   var start = "2026-11-07";
   var end = "2026-11-14";
   var spend = 150;
-  var line = "From 7 to 14 November, spend 150 AED and delivery is free.";
-  var unlocked = "Delivery is free on this order until 14 November.";
-  var shortfall = "Add {amount} AED more and delivery is free until 14 November.";
+  var line = "Spend 150 AED or more and delivery is free.";
+  var unlocked = "Delivery is free on this order.";
+  var shortfall = "Add {amount} AED more and delivery is free.";
 
   function today() {
     try {
@@ -16,7 +16,7 @@ window.GhafricOffer = (function () {
 
   function on() {
     var day = today();
-    return day >= start && day <= end;
+    return true;
   }
 
   function fee(products) {
@@ -32,7 +32,7 @@ window.GhafricOffer = (function () {
 
   function over() {
     var day = today();
-    return !!day && day > end;
+    return false;
   }
 
   function paint(tr) {
@@ -254,7 +254,7 @@ window.GhafricOffer = (function () {
   if (!dec || !inc || !qtyEl || !productEl || !grandEl || !orderLink) return;
 
   var piecePrice = 30;
-  var codFee = 10;
+  var codFee = 0;
   var doorEl = document.getElementById("door-total");
   var minQty = 1;
   var maxQty = 60;
@@ -349,7 +349,7 @@ window.GhafricOffer = (function () {
   }
 
   var piecePrice = 30;
-  var codFee = 10;
+  var codFee = 0;
   var maxQty = 20;
   var cartKey = "ghafric-bazaar-cart";
   var detailsKey = "ghafric-bazaar-details";
@@ -577,7 +577,7 @@ window.GhafricOffer = (function () {
       if (state === "sent") {
         showStatus(tr("This order code was already opened in WhatsApp. Send again only if that message did not go through."));
       } else if (state === "ready") {
-        showStatus(tr("Pay on Ziina, or pay cash at the door. Cash on delivery adds 10 AED. Delivery takes 1 to 3 business days."));
+        showStatus(tr("Pay on Ziina, or pay cash at the door. Cash on delivery has no extra charge. Delivery takes 1 to 3 business days."));
       } else {
         showStatus(tr("Add at least one piece to send the order."));
       }
@@ -690,7 +690,7 @@ window.GhafricOffer = (function () {
 
     var code = orderCode();
     var text =
-      tr("Hello Ghafric Bazaar UAE! I would like to place this order.") + "\n\n" +
+      tr("Hello Ghafric Bazzar UAE! I would like to place this order.") + "\n\n" +
       tr("Order code:") + " " + code + "\n\n" +
       tr("Items:") + "\n" +
       itemLines +
@@ -699,7 +699,7 @@ window.GhafricOffer = (function () {
       tr("Pay on Ziina:") + " " + moneyText(total) + "\n" +
       "https://pay.ziina.com/ghafricbazaar?source=app&amount=" + total + "\n" +
       tr("Pay at the door:") + " " + moneyText(door) + "\n" +
-      tr("Cash on delivery adds 10 AED.") + "\n" +
+      tr("Cash on delivery has no extra charge.") + "\n" +
       tr("Delivery takes 1 to 3 business days.") + "\n\n" +
       tr("Name:") + " " + name + "\n" +
       tr("Phone:") + " " + phone + "\n" +

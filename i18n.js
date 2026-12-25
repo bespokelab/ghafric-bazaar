@@ -83,7 +83,7 @@
       el.setAttribute("aria-label", t(el.dataset.ariaEn));
     });
 
-    var orderEn = "Hello Ghafric Bazaar UAE!";
+    var orderEn = "Hello Ghafric Bazzar UAE!";
     document.querySelectorAll("[data-wa]").forEach(function (link) {
       var key = link.getAttribute("data-wa");
       var message = lang === "en" && key === "wa.order" ? orderEn : t(key);
@@ -107,12 +107,12 @@
     var categoryTitle = document.getElementById("category-title");
     if (categoryTitle && categoryTitle.dataset.en) {
       var categoryName = t(categoryTitle.dataset.en);
-      var categoryHeading = categoryName + " | Ghafric Bazaar UAE";
+      var categoryHeading = categoryName + " | Ghafric Bazzar UAE";
       document.title = categoryHeading;
       var ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) ogTitle.setAttribute("content", categoryHeading);
       if (categoryTitle.dataset.en !== "Full Collection") {
-        var categoryDesc = fill("{name}. Every piece is 30 AED. Delivery is 25 AED and takes 1 to 3 business days. Cash on delivery adds 10 AED.", { name: categoryName });
+        var categoryDesc = fill("{name}. Every piece is 30 AED. Delivery is 25 AED and takes 1 to 3 business days. Cash on delivery has no extra charge.", { name: categoryName });
         document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(function (meta) {
           meta.setAttribute("content", categoryDesc);
         });
